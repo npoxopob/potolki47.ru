@@ -1,9 +1,30 @@
 import http.client, json, os, re, socket, socketserver, threading, time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import urlsplit
+from ipaddress import ip_address
+
+def connection():
+    # The proxy carries a CONNECT tunnel. TLS is authenticated to Telegram.
+    route=Path('/run/potolki47-route/route')
+    if os.getuid()==0:
+        route=Path('/var/lib/docker/volumes/potolkipiter_telegram_route/_data/route')
+    try:
+        u=urlsplit(route.read_text().strip())
+        if u.scheme=='http' and u.port and not u.username and ip_address(u.hostname).is_global:
+            c=http.client.HTTPSConnection(u.hostname,u.port,timeout=4)
+            c.set_tunnel('api.telegram.org',443)
+            try:
+                c.connect()
+                return c
+            except OSError:
+                c.close()
+    except (OSError,ValueError):
+        pass
+    return http.client.HTTPSConnection('api.telegram.org',timeout=4)
 
 def telegram(token, method, params):
-    conn = http.client.HTTPSConnection('api.telegram.org',timeout=8)
+    conn = connection()
     try:
         conn.request('POST','/bot'+token+'/'+method,json.dumps(params),{'Content-Type':'application/json'})
         r=conn.getresponse()

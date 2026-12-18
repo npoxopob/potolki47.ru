@@ -8,6 +8,7 @@ DynamicUser=yes
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
+BindReadOnlyPaths=-/var/lib/docker/volumes/potolkipiter_telegram_route/_data:/run/potolki47-route
 PrivateTmp=yes
 PrivateDevices=yes
 LimitCORE=0
