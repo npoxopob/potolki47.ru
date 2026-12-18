@@ -12,7 +12,7 @@
   <meta property="og:title" content="Натяжные потолки в Пушкине — от 390 ₽/м²">
   <meta property="og:description" content="Натяжные потолки в Пушкине и Ленинградской области: от 390 ₽/м², монтаж в короткие сроки, бесплатный замер, гарантия 12 лет. Загородные дома и коттеджи — наш профиль.">
   <meta property="og:image" content="https://potolki47.ru/assets/og.jpg">
-  <link rel="stylesheet" href="css/style.css?v=20261218b">
+  <link rel="stylesheet" href="css/style.css?v=20261218c">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2310203e'/><g stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M30 26 L18 52 L34 52'/><path d='M30 26 L30 62'/><path d='M52 26 L74 26 L58 62'/></g><rect x='18' y='72' width='64' height='8' rx='4' fill='%23f5a623'/></svg>">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Потолки47 — натяжные потолки в Пушкине","url":"https://potolki47.ru/pushkin.html","telephone":"+79112914518","areaServed":{"@type":"City","name":"Пушкине"},"priceRange":"от 390 ₽/м²"}
@@ -142,54 +142,46 @@ ym(115106108,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   </div>
 </section>
 
-<section class="section" id="calc">
+<section class="section" id="calc" data-calculator>
   <div class="container">
-    <h2 class="section__title">Рассчитайте стоимость за 30 секунд</h2>
-    <p class="section__sub">Калькулятор предварительный: точную цену зафиксируем в договоре после бесплатного замера в Пушкине.</p>
+    <h2 class="section__title">Рассчитайте стоимость потолка</h2>
+    <p class="section__sub">Предварительный расчёт для одной комнаты. Базовый тариф одинаков для всех типов потолка. Стоимость выбранного материала и дополнительных работ уточним на замере.</p>
     <div class="calc__grid">
       <div class="calc__controls">
         <div class="calc__step">
-          <h3><span>1</span> Тип потолка</h3>
-          <div class="calc__types" id="calcTypes">
-            <button type="button" class="calc__type is-active" data-name="Матовый потолок" data-price="390">Матовый<b>от 390 ₽/м²</b></button>
-            <button type="button" class="calc__type" data-name="Глянцевый потолок" data-price="420">Глянцевый<b>от 420 ₽/м²</b></button>
-            <button type="button" class="calc__type" data-name="Многоуровневый потолок" data-price="690">Двухуровневый<b>от 690 ₽/м²</b></button>
-            <button type="button" class="calc__type" data-name="Звёздное небо" data-price="1200">Звёздное небо<b>от 1 200 ₽/м²</b></button>
-            <button type="button" class="calc__type" data-name="Тканевый потолок" data-price="1900">Тканевый<b>от 1 900 ₽/м²</b></button>
-            <button type="button" class="calc__type" data-name="Потолок с фотопечатью" data-price="1500">С фотопечатью<b>от 1 500 ₽/м²</b></button>
-          </div>
-        </div>
-        <div class="calc__step">
-          <h3><span>2</span> Площадь помещения</h3>
+          <h3><span>1</span><label for="calc-area-number">Площадь, м²</label></h3>
           <div class="calc__area">
-            <input type="range" id="calcArea" min="5" max="100" value="15" step="1" aria-label="Площадь помещения, м²">
-            <output id="calcAreaValue" for="calcArea">15 м²</output>
+            <input id="calc-area" aria-label="Площадь ползунком" type="range" min="5" max="120" step="0.5" value="25" data-calc-area>
+            <input id="calc-area-number" type="number" min="5" max="120" step="0.5" value="25" required data-calc-area-number>
           </div>
-          <div class="calc__range-hint"><span>5 м²</span><span>100 м²</span></div>
+          <div class="calc__range-hint"><span>5 м²</span><span>120 м²</span></div>
         </div>
         <div class="calc__step">
-          <h3><span>3</span> Дополнительно</h3>
-          <div class="calc__extras">
-            <label><input type="checkbox" data-extra="Плинтус по периметру" data-per-m2="150"> Плинтус по периметру <i>+150 ₽/м²</i></label>
-            <label><input type="checkbox" data-extra="Демонтаж старого потолка" data-per-m2="100"> Демонтаж старого потолка <i>+100 ₽/м²</i></label>
-            <label><input type="checkbox" data-extra="Монтаж люстры" data-fixed="1500"> Монтаж люстры <i>+1 500 ₽</i></label>
-            <div class="calc__lights-row">
-              <label><input type="checkbox" id="calcLights" data-extra="Точечные светильники"> Точечные светильники <i>+900 ₽/шт.</i></label>
-              <select id="calcLightsCount" disabled aria-label="Количество светильников">
-                <option value="4" selected>4 шт.</option><option value="5">5 шт.</option><option value="6">6 шт.</option>
-                <option value="7">7 шт.</option><option value="8">8 шт.</option><option value="9">9 шт.</option>
-                <option value="10">10 шт.</option><option value="11">11 шт.</option><option value="12">12 шт.</option>
-              </select>
-            </div>
+          <h3><span>2</span><label for="calc-corners">Количество углов</label></h3>
+          <div class="calc__area"><p>Учитывайте внутренние и внешние углы. У прямоугольной комнаты их четыре.</p>
+            <input id="calc-corners" type="number" min="0" max="50" step="1" value="4" required data-calc-corners>
           </div>
         </div>
+        <div class="calc__step">
+          <h3><span>3</span><label for="calc-lights">Световые точки, шт.</label></h3>
+          <div class="calc__area"><p>Укажите количество мест для установки светильников. Сами приборы оплачиваются отдельно.</p>
+            <input id="calc-lights" type="number" min="0" max="50" step="1" value="4" required data-calc-lights>
+          </div>
+        </div>
+        <p data-calc-error role="status" hidden>Площадь от 5 до 120 м² с шагом 0,5. Углы и точки освещения — целые числа от 0 до 50.</p>
+        <button type="button" class="btn btn--outline" data-calc-reset>Сбросить параметры</button>
       </div>
-      <aside class="calc__result card">
+      <aside class="calc__result card" aria-live="polite">
         <h3>Предварительная стоимость</h3>
-        <div class="calc__total" id="calcTotal">5 850 ₽</div>
-        <ul class="calc__breakdown" id="calcBreakdown"></ul>
-        <p class="calc__note">Расчёт предварительный: минимальный заказ — 4 500 ₽. Итоговая цена фиксируется в договоре.</p>
-        <button type="button" class="btn btn--accent btn--lg" id="calcSubmit">Получить точный расчёт</button>
+        <div class="calc__total" data-calc-result>≈ 25 050 ₽</div>
+        <ul class="calc__breakdown">
+          <li><span>Натяжной потолок<small data-calc-area-value>25 м² × 850 ₽</small></span><b data-calc-ceiling-cost>21 250 ₽</b></li>
+          <li><span>Углы<small data-calc-corners-value>4 шт. × 150 ₽</small></span><b data-calc-corner-cost>600 ₽</b></li>
+          <li><span>Монтаж света<small data-calc-lights-value>4 шт. × 800 ₽</small></span><b data-calc-light-cost>3 200 ₽</b></li>
+        </ul>
+        <p class="calc__note" data-calc-note></p>
+        <p class="calc__note"><strong>Минимальный заказ — 12 500 ₽.</strong> Карнизы, обходы труб, демонтаж и сложные узлы считаются отдельно.</p>
+        <button type="button" class="btn btn--accent btn--lg" id="calcSubmit" data-calc-submit>Получить точную смету</button>
       </aside>
     </div>
   </div>
@@ -266,6 +258,6 @@ ym(115106108,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   </div>
 </div>
 
-<script src="js/main.js?v=20261218b"></script>
+<script src="js/main.js?v=20261218c"></script>
 <script src="/js/leads.js?v=2"></script></body>
 </html>

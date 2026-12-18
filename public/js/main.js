@@ -31,91 +31,70 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !modal.hidden) closeModal();
 });
 
-// ============ Калькулятор стоимости ============
-const MIN_ORDER = 4500;
+// Калькулятор по тарифам potolkipiter.ru
+const calculator = document.querySelector('[data-calculator]');
+  if (calculator) {
+    const area = calculator.querySelector('[data-calc-area]');
+    const areaNumberInput = calculator.querySelector('[data-calc-area-number]');
+    const corners = calculator.querySelector('[data-calc-corners]');
+    const lights = calculator.querySelector('[data-calc-lights]');
+    const areaValue = calculator.querySelector('[data-calc-area-value]');
+    const lightsValue = calculator.querySelector('[data-calc-lights-value]');
+    const result = calculator.querySelector('[data-calc-result]');
+    const resultNote = calculator.querySelector('[data-calc-note]');
+    const submit = calculator.querySelector('[data-calc-submit]');
+    const rates = {ceiling: {price: 850}, corner: {price: 150}, light: {price: 800}};
+    const money = (amount) => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 }).format(amount);
 
-const calcTypes = document.querySelectorAll("#calcTypes .calc__type");
-const calcArea = document.getElementById("calcArea");
-const calcAreaValue = document.getElementById("calcAreaValue");
-const calcTotal = document.getElementById("calcTotal");
-const calcBreakdown = document.getElementById("calcBreakdown");
-const calcLights = document.getElementById("calcLights");
-const calcLightsCount = document.getElementById("calcLightsCount");
-
-const fmt = (n) => Math.round(n).toLocaleString("ru-RU") + " ₽";
-
-function calcUpdate() {
-  const activeType = document.querySelector("#calcTypes .calc__type.is-active");
-  const typeName = activeType.dataset.name;
-  const pricePerM2 = Number(activeType.dataset.price);
-  const area = Number(calcArea.value);
-
-  calcAreaValue.textContent = area + " м²";
-
-  const lines = [];
-  let total = pricePerM2 * area;
-  lines.push([`${typeName}, ${area} м²`, total]);
-
-  document.querySelectorAll(".calc__extras input[data-extra]:checked").forEach((cb) => {
-    if (cb.id === "calcLights") {
-      const count = Number(calcLightsCount.value);
-      const sum = count * 900;
-      lines.push([`Точечные светильники, ${count} шт.`, sum]);
-      total += sum;
-    } else if (cb.dataset.perM2) {
-      const sum = Number(cb.dataset.perM2) * area;
-      lines.push([cb.dataset.extra, sum]);
-      total += sum;
-    } else if (cb.dataset.fixed) {
-      const sum = Number(cb.dataset.fixed);
-      lines.push([cb.dataset.extra, sum]);
-      total += sum;
-    }
-  });
-
-  let minApplied = false;
-  if (total < MIN_ORDER) { total = MIN_ORDER; minApplied = true; }
-
-  calcTotal.textContent = fmt(total);
-  calcBreakdown.innerHTML =
-    lines.map(([label, sum]) => `<li><span>${label}</span><b>${fmt(sum)}</b></li>`).join("") +
-    (minApplied ? `<li class="calc__min"><span>Минимальный заказ</span><b>${fmt(MIN_ORDER)}</b></li>` : "");
-
-  return { typeName, area, total, minApplied };
-}
-
-calcTypes.forEach((btn) =>
-  btn.addEventListener("click", () => {
-    calcTypes.forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    calcUpdate();
-  })
-);
-calcArea.addEventListener("input", calcUpdate);
-document.querySelectorAll(".calc__extras input[data-extra]").forEach((cb) =>
-  cb.addEventListener("change", calcUpdate)
-);
-calcLights.addEventListener("change", () => {
-  calcLightsCount.disabled = !calcLights.checked;
-  calcUpdate();
-});
-calcLightsCount.addEventListener("change", calcUpdate);
-
-const calcSubmit = document.getElementById("calcSubmit");
-if (calcSubmit) {
-  calcSubmit.addEventListener("click", () => {
-    const r = calcUpdate();
-    const summary = `${r.typeName}, ${r.area} м² — ≈ ${fmt(r.total)}`;
-    openModal(summary);
-  });
-}
-
-calcUpdate();
-
-
-document.querySelectorAll("[data-calc]").forEach(link => {
-  link.addEventListener("click", () => {
-    const type = Array.from(calcTypes).find(btn => btn.dataset.name === link.dataset.calc);
-    if (type) type.click();
-  });
-});
+    const updateCalculator = () => {
+      const valid = [areaNumberInput, corners, lights].every((control) => control.value !== '' && control.checkValidity());
+      calculator.querySelector('[data-calc-error]').hidden = valid;
+      submit.disabled = !valid;
+      if (!valid) {
+        result.textContent = 'Проверьте параметры';
+        resultNote.textContent = 'Исправьте значения, чтобы продолжить расчёт.';
+        calculator.querySelectorAll('[data-calc-ceiling-cost], [data-calc-corner-cost], [data-calc-light-cost]').forEach((item) => { item.textContent = '—'; });
+        submit.dataset.calcSummary = '';
+        return;
+      }
+      const areaNumber = Number(areaNumberInput.value);
+      const lightNumber = Number(lights.value);
+      const cornerNumber = Number(corners.value);
+      if (areaValue) areaValue.textContent = `${areaNumber} м² × ${rates.ceiling ? money(Number(rates.ceiling.price)) : 'по запросу'}`;
+      if (lightsValue) lightsValue.textContent = `${lightNumber} шт. × ${rates.light ? money(Number(rates.light.price)) : 'по запросу'}`;
+      calculator.querySelector('[data-calc-corners-value]').textContent = `${cornerNumber} шт. × ${rates.corner ? money(Number(rates.corner.price)) : 'по запросу'}`;
+      let complete = true;
+      let total = 0;
+      let from = false;
+      [['ceiling', areaNumber, 'ceiling'], ['corner', cornerNumber, 'corner'], ['light', lightNumber, 'light']].forEach(([key, quantity, target]) => {
+        const rate = rates[key];
+        const price = rate ? Number(rate.price) : NaN;
+        const available = quantity === 0 || (Number.isFinite(price) && price >= 0);
+        const amount = quantity === 0 ? 0 : Math.round(quantity * price * 100) / 100;
+        const prefix = quantity && rate?.prefix ? 'от ' : '';
+        calculator.querySelector(`[data-calc-${target}-cost]`).textContent = available ? `${prefix}${money(amount)}` : 'по запросу';
+        if (available) total += amount; else complete = false;
+        if (prefix) from = true;
+      });
+      result.textContent = complete ? `${from ? 'от ' : '≈ '}${money(Math.max(12500, total))}` : 'Расчёт по запросу';
+      resultNote.textContent = complete ? 'Ориентир по опубликованным тарифам. Окончательная стоимость зависит от замера и комплектации.' : 'Для выбранной комплектации стоимость уточняется. Отправьте параметры — подготовим индивидуальную смету.';
+      if (complete && total < 12500) resultNote.textContent = `По параметрам: ${money(total)}. Применена минимальная стоимость заказа — ${money(12500)}.`;
+      submit.dataset.calcSummary = `Параметры из калькулятора (предварительно):\nПлощадь: ${areaNumber} м²\nУглы: ${cornerNumber} шт.\nСветовые точки: ${lightNumber} шт.\nОценка: ${result.textContent}\nМинимальная стоимость заказа: 12500 рублей.`;
+    };
+    const syncArea = () => {
+      updateCalculator();
+    };
+    area.addEventListener('input', () => { areaNumberInput.value = area.value; syncArea(); });
+    areaNumberInput.addEventListener('input', () => { if (areaNumberInput.checkValidity()) area.value = areaNumberInput.value; syncArea(); });
+    [lights, corners].forEach((control) => control.addEventListener('input', updateCalculator));
+    calculator.querySelector('[data-calc-reset]').addEventListener('click', () => {
+      area.value = areaNumberInput.value = '25'; corners.value = '4'; lights.value = '4'; updateCalculator();
+    });
+    submit.addEventListener('click', () => {
+      updateCalculator();
+      if (submit.disabled) return;
+      const summary = submit.dataset.calcSummary.replaceAll('\n', ' ');
+      openModal(summary);
+    });
+    updateCalculator();
+  }
