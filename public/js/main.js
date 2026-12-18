@@ -2,33 +2,60 @@
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
 
-burger.addEventListener("click", () => nav.classList.toggle("nav--open"));
-nav.querySelectorAll("a").forEach((link) =>
-  link.addEventListener("click", () => nav.classList.remove("nav--open"))
-);
+function setMenu(open) {
+  nav.classList.toggle('nav--open', open);
+  burger.setAttribute('aria-expanded', String(open));
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('nav--open')));
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 
-// ============ Модальное окно ============
-const modal = document.getElementById("modal");
-const modalService = document.getElementById("modalService");
+const modal = document.getElementById('modal');
+const modalService = document.getElementById('modalService');
+const closeButton = modal.querySelector('button[data-close-modal]');
+let opener;
+const background = [...document.body.children].filter(el =>
+  el !== modal && !el.matches('script, noscript, style') && !el.inert);
 
 function openModal(service) {
-  modalService.textContent = service || "Консультация";
+  opener = document.activeElement;
+  setMenu(false);
+  modalService.textContent = service || 'Консультация';
+  modal.dispatchEvent(new Event('lead-open'));
   modal.hidden = false;
-  document.body.style.overflow = "hidden";
+  document.body.style.overflow = 'hidden';
+  background.forEach(el => { el.inert = true; });
+  modal.querySelector('.modal__window').scrollTop = 0;
+  closeButton.focus({preventScroll:true});
 }
 function closeModal() {
   modal.hidden = true;
-  document.body.style.overflow = "";
+  document.body.style.overflow = '';
+  background.forEach(el => { el.inert = false; });
+  opener?.focus({preventScroll:true});
 }
 
-document.querySelectorAll("[data-open-modal]").forEach((btn) =>
-  btn.addEventListener("click", () => openModal(btn.dataset.service))
+document.querySelectorAll('[data-open-modal]').forEach(btn =>
+  btn.addEventListener('click', () => openModal(btn.dataset.service))
 );
-modal.querySelectorAll("[data-close-modal]").forEach((el) =>
-  el.addEventListener("click", closeModal)
-);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
+modal.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeModal));
+document.addEventListener('keydown', e => {
+  if (modal.hidden) {
+    if (e.key === 'Escape' && nav.classList.contains('nav--open')) {
+      setMenu(false);
+      burger.focus();
+    }
+    return;
+  }
+  if (e.key === 'Escape') return closeModal();
+  if (e.key !== 'Tab') return;
+  const items = [...modal.querySelectorAll('a[href],button:enabled,input:enabled')]
+    .filter(el => el.getClientRects().length);
+  const first = items[0], last = items[items.length - 1];
+  if (!modal.contains(document.activeElement) ||
+      document.activeElement === (e.shiftKey ? first : last)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
 });
 
 // Калькулятор по тарифам potolkipiter.ru

@@ -7,6 +7,9 @@ def success(text):
     return True
 assert process(d,'local',success)==200
 assert process(d,'local',success)==200 and len(sent)==1
+for field,changed in [('service','Замер'),('page','/'),('name','Другой'),('phone','+7'+'1'*10)]:
+    assert process(dict(d,**{field:changed}),'local',success)==409 and len(sent)==1
+assert process(dict(d,id=str(uuid4()),service='Замер'),'different',success)==200 and len(sent)==2
 assert sent[0].startswith('Новая заявка potolki47.ru №')
 for key,v in [('consent',False),('phone','1'),('service','http://example.org'),('name','\n')]:
     assert process(dict(d,**{key:v}),'local',success)==400

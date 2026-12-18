@@ -1,3 +1,4 @@
+import hashlib
 import http.client, json, os, re, socket, socketserver, threading, time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
@@ -53,16 +54,20 @@ def process(d,ip,send):
     if len(d['name'].strip())<2:return 400
     now=time.monotonic()
     key=d['id']
+    # Keep only a digest in the short-lived deduplication cache.
+    digest=hashlib.sha256(json.dumps([d[k] for k in ('name','phone','page','service','consent')],ensure_ascii=False).encode()).digest()
     with lock:
         for cache in [seen,attempts]:
             for k in list(cache):
                 if cache[k][0]<now: del cache[k]
-        if key in seen:return seen[key][1]
+        if key in seen:
+            _,status,previous=seen[key]
+            return status if previous==digest else 409
         if len(attempts)>=5000 or len(seen)>=5000:return 429
         bucket=attempts.setdefault(ip,[now+60,0])
         bucket[1]+=1
         if bucket[1]>5 or not slots.acquire(False):return 429
-        seen[key]=(now+600,409)
+        seen[key]=(now+600,409,digest)
     ok=False
     try:
         ok=send('\n'.join(['Новая заявка potolki47.ru №'+key[:8],d['name'],d['phone'],d['service'],'https://potolki47.ru'+d['page']]))
@@ -70,7 +75,7 @@ def process(d,ip,send):
         pass
     finally:
         with lock:
-            if ok:seen[key]=(now+600,200)
+            if ok:seen[key]=(now+600,200,digest)
             else:seen.pop(key,None)
             slots.release()
     return 200 if ok else 502
