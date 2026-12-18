@@ -14,6 +14,14 @@ echo "nginx backup $saved"
 install -d -m 755 /opt/potolki47
 install -m 644 .ops/api.py .ops/setup.py /opt/potolki47/
 install -m 644 .ops/potolki47.{socket,service} /etc/systemd/system/
+install -d -m 755 .runtime
+if command -v selinuxenabled >/dev/null && selinuxenabled; then
+    rule='/home/centos/potolki47\.ru/\.runtime(/.*)?'
+    if ! semanage fcontext -l -C | grep -F "$rule" >/dev/null; then
+        semanage fcontext -a -t var_run_t "$rule"
+    fi
+    restorecon -v .runtime
+fi
 systemctl daemon-reload
 systemctl enable --now potolki47.socket
 systemctl restart potolki47.service
