@@ -16,7 +16,7 @@ def telegram(token, method, params):
 def deliver(message):
     r=telegram(token,'sendMessage',dict(chat_id=chat,text=message,protect_content=True,
            link_preview_options={'is_disabled':True}))
-    return bool(r and r.get('message_id') and r.get('chat',{}).get('id')==chat)
+    return bool(r and r.get('message_id') and r.get('chat',{}).get('type')=='private' and r['chat'].get('id')==chat)
 
 lock=threading.Lock()
 slots=threading.BoundedSemaphore(6)
@@ -88,7 +88,7 @@ if __name__=='__main__':
     if os.environ.get('CREDENTIALS_DIRECTORY') and (directory/'bot').exists() and (directory/'chat').exists():
         token=(directory/'bot').read_text().strip()
         chat=int((directory/'chat').read_text().strip())
-        enabled=bool(chat<0 and re.fullmatch(r'[0-9]{6,15}:[\w-]{30,60}',token))
+        enabled=bool(chat>0 and re.fullmatch(r'[0-9]{6,15}:[\w-]{30,60}',token))
     with Server('',Handler,bind_and_activate=False) as server:
         server.socket.close()
         server.socket=socket.socket(fileno=3)
