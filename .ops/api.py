@@ -12,7 +12,7 @@ def connection():
     try:
         u=urlsplit(route.read_text().strip())
         if u.scheme=='http' and u.port and not u.username and ip_address(u.hostname).is_global:
-            c=http.client.HTTPSConnection(u.hostname,u.port,timeout=4)
+            c=http.client.HTTPSConnection(u.hostname,u.port,timeout=6)
             c.set_tunnel('api.telegram.org',443)
             try:
                 c.connect()
@@ -21,7 +21,7 @@ def connection():
                 c.close()
     except (OSError,ValueError):
         pass
-    return http.client.HTTPSConnection('api.telegram.org',timeout=4)
+    return http.client.HTTPSConnection('api.telegram.org',timeout=3)
 
 def telegram(token, method, params):
     conn = connection()
@@ -37,7 +37,7 @@ def telegram(token, method, params):
 def deliver(message):
     r=telegram(token,'sendMessage',dict(chat_id=chat,text=message,protect_content=True,
            link_preview_options={'is_disabled':True}))
-    return bool(r and r.get('message_id') and r.get('chat',{}).get('type')=='private' and r['chat'].get('id')==chat)
+    return bool(r and r.get('message_id') and r.get('chat',{}).get('type') in ('private','group','supergroup','channel') and r['chat'].get('id')==chat)
 
 lock=threading.Lock()
 slots=threading.BoundedSemaphore(6)
@@ -65,7 +65,7 @@ def process(d,ip,send):
         seen[key]=(now+600,409)
     ok=False
     try:
-        ok=send('\n'.join(['Заявка №'+key[:8],d['name'],d['phone'],d['service'],'https://potolki47.ru'+d['page']]))
+        ok=send('\n'.join(['Новая заявка potolki47.ru №'+key[:8],d['name'],d['phone'],d['service'],'https://potolki47.ru'+d['page']]))
     except Exception:
         pass
     finally:
@@ -109,7 +109,7 @@ if __name__=='__main__':
     if os.environ.get('CREDENTIALS_DIRECTORY') and (directory/'bot').exists() and (directory/'chat').exists():
         token=(directory/'bot').read_text().strip()
         chat=int((directory/'chat').read_text().strip())
-        enabled=bool(chat>0 and re.fullmatch(r'[0-9]{6,15}:[\w-]{30,60}',token))
+        enabled=bool(chat!=0 and re.fullmatch(r'[0-9]{6,15}:[\w-]{30,60}',token))
     with Server('',Handler,bind_and_activate=False) as server:
         server.socket.close()
         server.socket=socket.socket(fileno=3)
