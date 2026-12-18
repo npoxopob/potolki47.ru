@@ -1,0 +1,16 @@
+[Unit]
+Description=Potolki47 callback
+Requires=potolki47.socket
+After=network.target potolki47.socket
+[Service]
+ExecStart=/usr/bin/python3 -B /opt/potolki47/api.py
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+LimitCORE=0
+MemorySwapMax=0
+Restart=on-failure
+UMask=0077

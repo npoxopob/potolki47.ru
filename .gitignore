@@ -1,0 +1,15 @@
+**/.env*
+**/*secret*
+**/*.key
+**/*.pem
+**/*.enc
+**/credentials*
+**/*.log
+**/*.zip
+**/*.bundle
+**/__pycache__/
+.runtime/
+*.local
+*.conf.local
+*.bak
+public/assets/*.svg

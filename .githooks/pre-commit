@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python .ops/scan.py

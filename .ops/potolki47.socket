@@ -1,0 +1,10 @@
+[Unit]
+Description=Potolki47 local nginx socket
+[Socket]
+ListenStream=/home/centos/potolki47.ru/.runtime/api.sock
+SocketMode=0600
+SocketUser=101
+DirectoryMode=0755
+RemoveOnStop=true
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /*?*utm_
+
+User-agent: Yandex
+Clean-param: utm_source&utm_medium&utm_campaign&gclid
+Allow: /
+
+Sitemap: https://potolki47.ru/sitemap.xml

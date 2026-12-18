@@ -1,0 +1,67 @@
+server {
+    listen 80;
+    server_name potolki47.ru www.potolki47.ru;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { return 301 https://potolki47.ru$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name www.potolki47.ru;
+    ssl_certificate /etc/letsencrypt/live/potolki47.ru/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/potolki47.ru/privkey.pem;
+    return 301 https://potolki47.ru$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name potolki47.ru;
+    ssl_certificate /etc/letsencrypt/live/potolki47.ru/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/potolki47.ru/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+
+    root /var/www/potolki47/public;
+    location = /api/config {
+        proxy_pass http://unix:/var/www/potolki47/.runtime/api.sock:;
+        access_log off;
+    }
+    location = /api/lead {
+        client_max_body_size 4k;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Connection close;
+        proxy_read_timeout 12s;
+        proxy_pass http://unix:/var/www/potolki47/.runtime/api.sock:;
+        access_log off;
+    }
+    location = /index.html {
+        if ($request_uri ~ "^/index\.html(\?|$)") { return 301 https://potolki47.ru/$is_args$args; }
+    }
+    index index.html;
+    charset utf-8;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/javascript application/json application/xml text/xml image/svg+xml;
+
+    location ~ /\. { deny all; }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~* \.(?:jpg|jpeg|png|gif|webp|avif|svg|ico)$ {
+        expires 1y;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+
+    location ~* \.(?:css|js)$ {
+        expires 1M;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+}
