@@ -85,7 +85,7 @@ class Server(getattr(socketserver,'ThreadingUnixStreamServer',socketserver.Threa
 
 if __name__=='__main__':
     directory=Path(os.environ.get('CREDENTIALS_DIRECTORY','/run/credentials/potolki47.service'))
-    if (directory/'bot').exists() and (directory/'chat').exists():
+    if os.environ.get('CREDENTIALS_DIRECTORY') and (directory/'bot').exists() and (directory/'chat').exists():
         token=(directory/'bot').read_text().strip()
         chat=int((directory/'chat').read_text().strip())
         enabled=bool(chat<0 and re.fullmatch(r'[0-9]{6,15}:[\w-]{30,60}',token))
@@ -93,4 +93,5 @@ if __name__=='__main__':
         server.socket.close()
         server.socket=socket.socket(fileno=3)
         server.serve_forever()
+
 
