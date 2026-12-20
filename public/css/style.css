@@ -7,7 +7,7 @@
   --dark: #10203e;
   --dark-2: #16294f;
   --text: #22314f;
-  --muted: #64748f;
+  --muted: #52647e;
   --bg-gray: #f4f6fa;
   --white: #fff;
   --radius: 16px;
@@ -148,7 +148,7 @@ img { max-width: 100%; display: block; }
 /* ============ ПРЕИМУЩЕСТВА ============ */
 .advantages__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
 .advantage { padding: 28px 24px; }
-.advantage__icon { font-size: 34px; margin-bottom: 12px; }
+.advantage__icon { margin-bottom: 12px; }
 .advantage h3 { font-size: 18px; margin-bottom: 8px; }
 .advantage p { color: var(--muted); font-size: 14.5px; }
 
@@ -412,7 +412,7 @@ img { max-width: 100%; display: block; }
 .guide h2{line-height:1.25;margin:1.3em 0 .45em}
 .guide p{margin:0 0 1em}
 .guide .estimate{padding:22px;border-left:4px solid #f5a623;background:#f2f6fb;border-radius:8px}
-.guide a{display:inline-block;margin:4px 14px 4px 0}
+
 
 /* Country house guide and regional estimates */
 .container.guide.section { padding-inline: 20px; }
@@ -443,4 +443,171 @@ img { max-width: 100%; display: block; }
 @media (max-width: 420px) {
   #geo .geo-grid { grid-template-columns: 1fr; }
   .guide h2 { font-size: 22px; }
+}
+
+/* Navigation, contrast and focus */
+section[id] { scroll-margin-top: 74px; }
+.section__title { line-height: 1.22; text-wrap: balance; }
+.section__sub { margin-top: 16px; }
+:focus-visible, .form input:focus-visible {
+  outline: 3px solid #185ec5; outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.footer :focus-visible, .hero :focus-visible, .cta__text :focus-visible { outline-color: #ffbf54; }
+.footer__bottom-inner { color: #b9c6de; font-size: 14px; align-items: center; }
+.footer > .footer__bottom-inner { padding-block: 22px; }
+.footer__bottom-inner a, .footer__bottom-inner a:visited {
+  color: #e4edff; text-decoration: underline; text-underline-offset: 4px;
+}
+.footer__bottom-inner a:hover { color: #ffbf54; }
+.guide nav a, .guide-panel > a { display: inline-block; margin: 4px 12px 4px 0; }
+.guide .district-links a { margin: 0; }
+.guide p a { overflow-wrap: anywhere; }
+.base-link { font-weight: 700; }
+.guide .base-link { padding-bottom: 20px; border-bottom: 1px solid #d5deed; }
+.hero__bg::after {
+  background: linear-gradient(90deg,rgba(8,19,42,.93),rgba(8,19,42,.77) 46%,rgba(8,19,42,.19) 90%);
+}
+.hero__badge { color: #fff; background: #193763; border-color: #577198; }
+.hero__sub { color: #f0f5ff; }
+.hero__sub strong { display: block; margin-top: 8px; color: #ffca75; }
+.hero__stats span, .breadcrumbs, .breadcrumbs a { color: #e3edff; }
+.hero__inner { padding-block: clamp(42px,5vw,76px); }
+.hero__actions a[href^="tel:"] { background: #10203e80; }
+.hero h1 { text-wrap: balance; overflow-wrap: anywhere; }
+.hero h1 span { display: inline-block; }
+.hero__features a { text-underline-offset: 4px; }
+
+/* Home and service cards */
+.advantage { border: 1px solid #e1e8f2; box-shadow: 0 4px 14px #10203e09; }
+.advantage h3 { color: var(--dark); line-height: 1.35; }
+.advantage__icon {
+  display: block; width: 44px; height: 44px; padding: 6px;
+  color: #123766; background: #f0f5fc; border-radius: 12px;
+}
+#houses .advantages__grid { margin: 22px 0; }
+#houses .advantage { display: flex; flex-direction: column; }
+#houses .advantage p + p { padding-top: 12px; margin-top: auto; font-weight: 700; }
+.more { border-top: 1px solid #d8e1ef; }
+.more:last-child { border-bottom: 1px solid #d8e1ef; }
+.more summary, .review-more summary {
+  display: flex; gap: 12px; align-items: center; cursor: pointer; list-style: none;
+  color: #164b88; font-weight: 700; padding-block: 16px;
+}
+.more summary::-webkit-details-marker, .review-more summary::-webkit-details-marker { display:none; }
+.more summary::after, .review-more summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: 0 8px 4px auto;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+details[open].more summary::after, .review-more[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.service__body { gap: 12px; }
+.service__body h3 { line-height: 1.35; }
+.service__body p { flex: none; }
+.service__body small { font-size: 13px; color: var(--muted); }
+.service__body .service__price { margin-top: auto; font-weight: 600; }
+.service__price b { white-space: nowrap; color: #164b88; }
+.service__body .btn, .price-table .btn { min-height: 44px; }
+.price-table a { color: #174e8c; text-underline-offset: 3px; }
+.stage__num { color: #235690; font-size: 26px; }
+.review__stars { color: #a75a00; letter-spacing: 3px; }
+.review p { flex: none; }
+.review-more { margin-top: -10px; }
+.review-more summary { padding-block: 10px; font-size: 14px; }
+.review-more summary::after { margin-left: 0; }
+.review-more:not([open]) summary span:last-child, .review-more[open] summary span:first-child { display: none; }
+.review footer { margin-top: auto; border-top: 1px solid #dfe6f0; padding-top: 14px; }
+.faq { max-width: 880px; margin-inline: auto; }
+.faq h3 { font-size: 18px; margin-top: 16px; color: #244e80; }
+.faq__item[open] summary { color: #164b88; }
+.geo-card span { font-size: 14px; }
+.form, .lead, .lead label { min-width: 0; }
+.lead input:not([type=checkbox]) { font-size: 16px; margin-top: 4px; }
+.lead .consent { display: grid; grid-template-columns: 20px 1fr; gap: 10px; cursor: pointer; font-weight: 500; }
+.lead .consent input { width: 20px; height: 20px; margin-top: 2px; padding: 0; accent-color: var(--blue); cursor: pointer; }
+.lead .policy-link { justify-self: start; font-size: 14px; margin-left: 30px; margin-top: -6px; overflow-wrap: anywhere; }
+@media (min-width: 1025px) {
+  .work:first-child { grid-column: span 2; display: flex; flex-direction: column; }
+  .work:first-child img { min-height: 0; flex: 1 1 auto; aspect-ratio: 3.32/1; object-position: center 32%; }
+}
+@media (max-width: 1024px) {
+  .hero__bg::after { background: linear-gradient(100deg, #08152dee, #08152db5 75%, #08152d99); }
+  #houses .advantages__grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .advantage { padding: 18px; }
+  .advantage h3 { font-size: 16px; }
+  .stage:last-child { grid-column: 1 / -1; }
+  .reviews__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 780px) {
+  #houses .advantages__grid, .footer__grid { grid-template-columns: 1fr; }
+  #houses .advantage { display: grid; grid-template-columns: 34px 1fr; gap: 6px 12px; align-items: center; }
+  #houses .advantage__icon { margin: 0; width: 34px; height: 34px; padding: 4px; }
+  #houses .advantage h3 { margin: 0; }
+  #houses .advantage p { grid-column: 1/-1; }
+  #houses .advantage p + p { padding-top: 3px; }
+  .price-table-wrap { overflow: visible; box-shadow: none; }
+  .price-table, #compare .price-table { display: block; min-width: 0; background: transparent; }
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price-table tbody { display: grid; gap: 14px; }
+  .price-table tr {
+    display: flex; flex-direction: column; gap: 10px; padding: 18px;
+    background: white; border: 1px solid #dbe3ef; border-radius: 16px;
+  }
+  .price-table td, #compare .price-table td { display: block; padding: 0; border: 0; }
+  .price-table td:first-child { font-size: 17px; font-weight: 800; }
+  .price-table td.price { font-size: 19px; color: #143f75; white-space: normal; }
+  .price-table .btn { width: 100%; margin-top: 4px; }
+  #compare td:first-child { order: -2; }
+  #compare td.price { order: -1; }
+  #compare td:not(:first-child)::before, #prices td:nth-child(3)::before {
+    content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--muted);
+  }
+  #compare td:nth-child(2), #compare td:nth-child(3) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 36px; }
+  .section__title { font-size: clamp(23px,6.4vw,27px); }
+  .section__sub { margin: 12px auto 22px; font-size: 15px; }
+  .hero__inner { padding-block: 32px; }
+  .hero--geo { padding: 26px 0 34px; }
+  .hero--geo .hero__inner { padding-block: 0; }
+  .hero__badge { font-size: 12px; padding: 6px 10px; }
+  .hero h1 span { max-width: 100%; }
+  .hero h1 { font-size: clamp(25px,7.5vw,32px); margin-bottom: 14px; }
+  .hero__sub { font-size: 16px; line-height: 1.5; margin-bottom: 16px; }
+  .hero__features { gap: 6px 14px; margin-bottom: 18px; }
+  .hero__features li { font-size: 14px; }
+  .hero__actions { flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .hero__actions .btn { width: 100%; padding: 13px 10px; }
+  .hero__actions a[href^="tel:"] { color: #fff; background: none; border: 0; padding: 10px; text-decoration: underline; text-underline-offset: 4px; }
+  .hero__stats { display: grid; grid-template-columns: 1fr 1fr .95fr; gap: 8px; padding-top: 12px; border-top: 1px solid #ffffff50; }
+  .hero__stats b { font-size: 22px; }
+  .hero__stats span { font-size: 12px; line-height: 1.4; }
+  .service__body, .promo, .form, .review, .faq__item { padding: 16px; }
+  .service__body { gap: 8px; }
+  .service img { aspect-ratio: 2/1; }
+  .service__body h3 { font-size: 18px; }
+  .service__price b { white-space: normal; }
+  .faq__item summary { align-items: flex-start; }
+  .faq__item summary::after { line-height: 1.1; }
+  .works__grid, .cards-grid, .stages, .reviews__grid, .faq { gap: 12px; margin-top: 18px; }
+  .stage { display: grid; grid-template-columns: 36px 1fr; gap: 4px 12px; padding: 16px; }
+  .stage__num { grid-row: span 2; font-size: 21px; line-height: 1.25; }
+  .stage h3 { margin: 0; }
+  .stage p { font-size: 14px; }
+  #geo .geo-grid { grid-template-columns: 1fr; gap: 0; overflow: hidden; border-radius: 14px; }
+  #geo .geo-card { padding: 11px 14px; border-radius: 0; border: 0; border-bottom: 1px solid #dfe6f0; box-shadow: none; gap: 0; }
+  #geo .geo-card b { font-size: 16px; }
+  #geo .geo-card span { font-size: 13px; }
+  #geo .geo-card:focus-visible { outline-offset: -3px; }
+  .footer__grid { padding-block: 28px; }
+  .footer__bottom-inner { gap: 12px; font-size: 13px; }
+  .footer__bottom-inner a { line-height: 2; }
+  .lead .policy-link { margin-left: 0; }
+  .cta__inner { gap: 20px; }
+  .form .btn, .modal__window .btn { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active, .service:hover, .geo-card:hover { transform: none; }
 }
