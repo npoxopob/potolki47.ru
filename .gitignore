@@ -13,3 +13,6 @@
 *.conf.local
 *.bak
 public/assets/*.svg
+!public/assets/logo47.svg
+!public/assets/logo47-light.svg
+!public/assets/mark47.svg
